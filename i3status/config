@@ -1,0 +1,43 @@
+general {
+  output_format = "i3bar"
+  colors = true
+  color_good = "#DE9DE2"
+  color_degraded = "#FFFFFF"
+  color_bad = "#8B8B8B"
+}
+
+order += "disk /"
+order += "wireless wlan0"	
+order += "battery 0"
+order += "memory"
+order += "tztime local"
+
+wireless wlan0 {
+        format_up = "W:%quality, %bitrate %ip"
+        format_down = "W: down"
+}
+
+battery 0 {
+		format = "%status %percentage %remaining"
+        format_down = "No battery" 
+        path = "/sys/class/power_supply/BAT%d/uevent"
+        low_threshold = 10
+}
+
+tztime local {
+        format = "%Y-%m-%d %H:%M:%S"
+}
+
+load {
+        format = "%5min"
+}
+
+memory {
+        format = "%used"
+        threshold_degraded = "10%"
+        format_degraded = "MEMORY: %free"
+}
+disk "/" {
+        format = "%free"
+}
+
